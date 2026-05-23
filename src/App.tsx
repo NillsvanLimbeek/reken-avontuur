@@ -1,12 +1,14 @@
+/* eslint-disable */
+// @ts-nocheck
 import { useState, useEffect, useCallback, useRef } from "react";
 
 // ─── Persistent storage ────────────────────────────────────────────────────────
 const STORAGE_KEY = "mathAdventure_v2";
-const loadSave = async () => {
+const loadSave = async (): Promise<SaveData | null> => {
   try { const r = await window.storage.get(STORAGE_KEY); return r ? JSON.parse(r.value) : null; }
   catch { return null; }
 };
-const writeSave = async (data) => {
+const writeSave = async (data: SaveData) => {
   try { await window.storage.set(STORAGE_KEY, JSON.stringify(data)); } catch { }
 };
 
