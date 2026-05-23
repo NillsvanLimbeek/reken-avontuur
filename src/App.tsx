@@ -17,13 +17,13 @@ const writeSave = async (data: SaveData) => {
 
 // ─── World + boss config ───────────────────────────────────────────────────────
 const WORLDS = [
-  { id: 0, name: "Candy Kingdom", emoji: "🍭", bg: "#ff6b9d", accent: "#ffec4f", sky: "#ffe0f0", questionsToUnlock: 0, maxNum: 5, ops: ["+"], boss: { name: "Sugar Witch", emoji: "🧙‍♀️", hp: 3, color: "#d63384" } },
-  { id: 1, name: "Jungle Temple", emoji: "🌴", bg: "#2d8a4e", accent: "#ffd700", sky: "#c8f0d0", questionsToUnlock: 10, maxNum: 10, ops: ["+", "-"], boss: { name: "Stone Golem", emoji: "🗿", hp: 3, color: "#5a6a4a" } },
-  { id: 2, name: "Space Station", emoji: "🚀", bg: "#1a1a4e", accent: "#00e5ff", sky: "#0d0d2b", questionsToUnlock: 25, maxNum: 15, ops: ["+", "-"], boss: { name: "Alien Overlord", emoji: "👽", hp: 3, color: "#007aaa" } },
-  { id: 3, name: "Dragon's Peak", emoji: "🐉", bg: "#8b1a1a", accent: "#ff6600", sky: "#3d0000", questionsToUnlock: 50, maxNum: 20, ops: ["+", "-"], boss: { name: "Fire Dragon", emoji: "🐲", hp: 3, color: "#cc3300" } },
-  { id: 4, name: "Frozen Tundra", emoji: "🧊", bg: "#1a4a6e", accent: "#a8e6ff", sky: "#c8eeff", questionsToUnlock: 80, maxNum: 25, ops: ["+", "-"], boss: { name: "Ice Giant", emoji: "👹", hp: 3, color: "#1a6a9e" } },
-  { id: 5, name: "Pirate Cove", emoji: "🏴", bg: "#3a2a1a", accent: "#f5c842", sky: "#7ab3cc", questionsToUnlock: 110, maxNum: 30, ops: ["+", "-"], boss: { name: "The Kraken", emoji: "🐙", hp: 3, color: "#6a3a1a" } },
-  { id: 6, name: "Cloud Castle", emoji: "☁️", bg: "#7a5af8", accent: "#ffffff", sky: "#ddd6fe", questionsToUnlock: 150, maxNum: 35, ops: ["+", "-"], boss: { name: "Storm Lord", emoji: "👑", hp: 3, color: "#5a3ad8" } },
+  { id: 0, name: "Snoepkoning", emoji: "🍭", bg: "#ff6b9d", accent: "#ffec4f", sky: "#ffe0f0", questionsToUnlock: 0, maxNum: 5, ops: ["+"], boss: { name: "Suikerheks", emoji: "🧙‍♀️", hp: 3, color: "#d63384" } },
+  { id: 1, name: "Jungletempel", emoji: "🌴", bg: "#2d8a4e", accent: "#ffd700", sky: "#c8f0d0", questionsToUnlock: 10, maxNum: 10, ops: ["+", "-"], boss: { name: "Steengolem", emoji: "🗿", hp: 3, color: "#5a6a4a" } },
+  { id: 2, name: "Ruimtestation", emoji: "🚀", bg: "#1a1a4e", accent: "#00e5ff", sky: "#0d0d2b", questionsToUnlock: 25, maxNum: 15, ops: ["+", "-"], boss: { name: "Alienheerser", emoji: "👽", hp: 3, color: "#007aaa" } },
+  { id: 3, name: "Draaksberg", emoji: "🐉", bg: "#8b1a1a", accent: "#ff6600", sky: "#3d0000", questionsToUnlock: 50, maxNum: 20, ops: ["+", "-"], boss: { name: "Vuurdraak", emoji: "🐲", hp: 3, color: "#cc3300" } },
+  { id: 4, name: "Bevroren Toendra", emoji: "🧊", bg: "#1a4a6e", accent: "#a8e6ff", sky: "#c8eeff", questionsToUnlock: 80, maxNum: 25, ops: ["+", "-"], boss: { name: "IJsreus", emoji: "👹", hp: 3, color: "#1a6a9e" } },
+  { id: 5, name: "Piratenbaai", emoji: "🏴", bg: "#3a2a1a", accent: "#f5c842", sky: "#7ab3cc", questionsToUnlock: 110, maxNum: 30, ops: ["+", "-"], boss: { name: "De Kraken", emoji: "🐙", hp: 3, color: "#6a3a1a" } },
+  { id: 6, name: "Wolkenkasteel", emoji: "☁️", bg: "#7a5af8", accent: "#ffffff", sky: "#ddd6fe", questionsToUnlock: 150, maxNum: 35, ops: ["+", "-"], boss: { name: "Stormheer", emoji: "👑", hp: 3, color: "#5a3ad8" } },
 ];
 
 const BOSS_START_Q = 7; // last 3 questions (index 7,8,9) are boss fight
@@ -128,12 +128,12 @@ function BossDisplay({ boss, hit, defeated }) {
           color: "#ff4444", fontSize: 22, fontWeight: "bold",
           animation: "damageFloat 0.7s ease-out forwards", whiteSpace: "nowrap"
         }}>
-          💥 -1 HP
+          💥 -1 LP
         </div>
       )}
       {defeated && (
         <div style={{ color: "#ffec4f", fontSize: 18, animation: "damageFloat 0.9s ease-out forwards" }}>
-          ⭐ DEFEATED! ⭐
+          ⭐ VERSLAGEN! ⭐
         </div>
       )}
     </div>
@@ -149,7 +149,7 @@ function WorldMap({ save, onSelectWorld, character, onChangeCharacter }) {
       fontFamily: "'Fredoka One', cursive", padding: "24px 16px",
     }}>
       <div style={{ color: "#ffec4f", fontSize: 28, marginBottom: 4, textShadow: "0 2px 8px #ff6b00" }}>
-        ✨ Math Adventure ✨
+        ✨ Reken Avontuur ✨
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 2 }}>
         <div style={{ fontSize: 40 }}>{character}</div>
@@ -157,11 +157,11 @@ function WorldMap({ save, onSelectWorld, character, onChangeCharacter }) {
           background: "rgba(255,255,255,0.1)", border: "2px solid rgba(255,255,255,0.25)",
           borderRadius: 12, padding: "4px 10px", color: "#ccc", fontSize: 12,
           cursor: "pointer", fontFamily: "'Fredoka One', cursive",
-        }}>✏️ Change</button>
+        }}>✏️ Wijzigen</button>
       </div>
       <div style={{ color: "#aaa", fontSize: 14, marginBottom: 8 }}>
-        Total answered: <b style={{ color: "#ffec4f" }}>{save.totalAnswered}</b> &nbsp;|&nbsp;
-        High score: <b style={{ color: "#ffec4f" }}>{save.highScore}</b>
+        Totaal beantwoord: <b style={{ color: "#ffec4f" }}>{save.totalAnswered}</b> &nbsp;|&nbsp;
+        Topscore: <b style={{ color: "#ffec4f" }}>{save.highScore}</b>
       </div>
       <div style={{ width: "100%", maxWidth: 420, display: "flex", flexDirection: "column", gap: 12, marginTop: 8 }}>
         {WORLDS.map((w) => {
@@ -190,19 +190,19 @@ function WorldMap({ save, onSelectWorld, character, onChangeCharacter }) {
               <div style={{ flex: 1, textAlign: "left" }}>
                 <div style={{ color: unlocked ? "#fff" : "#999", fontSize: 18, display: "flex", alignItems: "center", gap: 8 }}>
                   {unlocked ? w.name : `🔒 ${w.name}`}
-                  {bossSlain && <span style={{ fontSize: 13, color: "#ffec4f" }}>☠️ Boss slain!</span>}
+                  {bossSlain && <span style={{ fontSize: 13, color: "#ffec4f" }}>☠️ Baas verslagen!</span>}
                 </div>
                 {unlocked ? (
                   <>
                     <div style={{ color: w.accent, fontSize: 12 }}>
-                      {`Up to ${w.maxNum} · Boss: ${w.boss.emoji} ${w.boss.name}`}
+                      {`Tot ${w.maxNum} · Baas: ${w.boss.emoji} ${w.boss.name}`}
                     </div>
                     <StarBar current={stars} total={5} />
                   </>
                 ) : (
                   <>
                     <div style={{ color: "#ff9944", fontSize: 13, marginBottom: 5 }}>
-                      {needed} more answer{needed !== 1 ? "s" : ""} to unlock!
+                      Nog {needed} antwoord{needed !== 1 ? "en" : ""} om te ontgrendelen!
                     </div>
                     <div style={{ background: "rgba(255,255,255,0.1)", borderRadius: 20, height: 8, overflow: "hidden" }}>
                       <div style={{
@@ -213,7 +213,7 @@ function WorldMap({ save, onSelectWorld, character, onChangeCharacter }) {
                       }} />
                     </div>
                     <div style={{ color: "#666", fontSize: 11, marginTop: 3 }}>
-                      {save.totalAnswered} / {w.questionsToUnlock} answers
+                      {save.totalAnswered} / {w.questionsToUnlock} antwoorden
                     </div>
                   </>
                 )}
@@ -223,7 +223,7 @@ function WorldMap({ save, onSelectWorld, character, onChangeCharacter }) {
           );
         })}
       </div>
-      <div style={{ marginTop: 16, color: "#666", fontSize: 12 }}>Answer questions to unlock new worlds!</div>
+      <div style={{ marginTop: 16, color: "#666", fontSize: 12 }}>Beantwoord sommen om nieuwe werelden te openen!</div>
       <style>{`@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap');`}</style>
     </div>
   );
@@ -312,11 +312,11 @@ function GameScreen({ world, save, character, onGameOver, onBack }) {
       }}>
         <div style={{ fontSize: 72 }}>{slain ? "🏆" : character}</div>
         <div style={{ fontSize: 30, color: "#fff", textShadow: `0 2px 10px ${world.accent}`, textAlign: "center" }}>
-          {slain ? `${world.boss.name} Defeated!` : score >= 8 ? "Amazing! 🎉" : score >= 5 ? "Great job! 😊" : "Keep going! 💪"}
+          {slain ? `${world.boss.name} verslagen!` : score >= 8 ? "Geweldig! 🎉" : score >= 5 ? "Goed gedaan! 😊" : "Blijf oefenen! 💪"}
         </div>
         {slain && <div style={{ fontSize: 60 }}>{world.boss.emoji}</div>}
         <div style={{ fontSize: 22, color: world.accent }}>Score: {score} / {TOTAL_Q}</div>
-        {isHigh && <div style={{ fontSize: 18, color: "#ffec4f" }}>🏆 New High Score!</div>}
+        {isHigh && <div style={{ fontSize: 18, color: "#ffec4f" }}>🏆 Nieuw topscore!</div>}
         <StarBar current={stars} total={5} />
         <div style={{ display: "flex", gap: 12, marginTop: 12 }}>
           <button onClick={() => onGameOver(score, world.id, stars, slain)}
@@ -324,7 +324,7 @@ function GameScreen({ world, save, character, onGameOver, onBack }) {
               background: world.accent, color: "#222", border: "none", borderRadius: 16,
               padding: "14px 28px", fontSize: 18, cursor: "pointer", fontFamily: "'Fredoka One', cursive"
             }}>
-            🗺 World Map
+            🗺 Wereldkaart
           </button>
           <button onClick={() => {
             setScore(0); setQIndex(0); setLives(3); setStreak(0);
@@ -335,7 +335,7 @@ function GameScreen({ world, save, character, onGameOver, onBack }) {
             borderRadius: 16, padding: "14px 28px", fontSize: 18, cursor: "pointer",
             fontFamily: "'Fredoka One', cursive"
           }}>
-            🔄 Play Again
+            🔄 Opnieuw spelen
           </button>
         </div>
         <style>{`@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap');`}</style>
@@ -370,7 +370,7 @@ function GameScreen({ world, save, character, onGameOver, onBack }) {
           fontWeight: isBossFight ? "bold" : "normal",
           textShadow: isBossFight ? "0 0 10px #ff0000" : "none",
         }}>
-          {isBossFight ? "⚔️ BOSS BATTLE!" : `${world.emoji} ${world.name}`}
+          {isBossFight ? "⚔️ BAASGEVECHT!" : `${world.emoji} ${world.name}`}
         </div>
         <div style={{ color: world.accent, fontSize: 18 }}>
           {"❤️".repeat(lives)}{"🖤".repeat(Math.max(0, 3 - lives))}
@@ -384,7 +384,7 @@ function GameScreen({ world, save, character, onGameOver, onBack }) {
         ) : (
           <>
             <div style={{ display: "flex", justifyContent: "space-between", color: "#fff", fontSize: 13, marginBottom: 4 }}>
-              <span>Question {qIndex + 1} / {TOTAL_Q}</span>
+              <span>Vraag {qIndex + 1} / {TOTAL_Q}</span>
               <span>⭐ {score}{streak >= 2 ? ` 🔥×${streak}` : ""}</span>
             </div>
             <div style={{ background: "rgba(0,0,0,0.25)", borderRadius: 20, height: 10, overflow: "hidden" }}>
@@ -417,7 +417,7 @@ function GameScreen({ world, save, character, onGameOver, onBack }) {
       }}>
         {isBossFight && (
           <div style={{ color: "#ff9999", fontSize: 12, marginBottom: 6 }}>
-            {character} — Answer correctly to deal damage!
+            {character} — Geef het juiste antwoord om schade te doen!
           </div>
         )}
         <div style={{ color: "#fff", fontSize: 44, letterSpacing: 4, fontWeight: "bold" }}>
@@ -453,7 +453,7 @@ function GameScreen({ world, save, character, onGameOver, onBack }) {
 
       {streak >= 2 && (
         <div style={{ color: world.accent, fontSize: 15, textAlign: "center", zIndex: 1 }}>
-          🔥 {streak} streak! +2 per answer!
+          🔥 {streak} op rij! +2 per antwoord!
         </div>
       )}
       <div style={{ height: 8 }} />
@@ -498,8 +498,8 @@ function CharacterPicker({ onPick }) {
       display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
       fontFamily: "'Fredoka One', cursive", gap: 16, padding: 24,
     }}>
-      <div style={{ fontSize: 32, color: "#ffec4f", textShadow: "0 2px 10px #ff6b00" }}>✨ Math Adventure ✨</div>
-      <div style={{ color: "#ccc", fontSize: 18 }}>Pick your hero!</div>
+      <div style={{ fontSize: 32, color: "#ffec4f", textShadow: "0 2px 10px #ff6b00" }}>✨ Reken Avontuur ✨</div>
+      <div style={{ color: "#ccc", fontSize: 18 }}>Kies je held!</div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 12 }}>
         {CHARACTERS.map(c => (
           <button key={c} onClick={() => onPick(c)} style={{
@@ -559,7 +559,7 @@ export default function App() {
       minHeight: "100vh", background: "#1a1a3e", display: "flex", alignItems: "center",
       justifyContent: "center", color: "#fff", fontFamily: "'Fredoka One',cursive", fontSize: 24
     }}>
-      Loading...
+      Laden...
     </div>
   );
 
