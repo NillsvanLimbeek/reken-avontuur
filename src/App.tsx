@@ -6,10 +6,13 @@ import { useState, useEffect, useCallback, useRef } from "react";
 const STORAGE_KEY = "mathAdventure_v2";
 const loadSave = async (): Promise<SaveData | null> => {
   try { const r = await window.storage.get(STORAGE_KEY); return r ? JSON.parse(r.value) : null; }
-  catch { return null; }
+  catch {
+    try { const r = localStorage.getItem(STORAGE_KEY); return r ? JSON.parse(r) : null; } catch { return null; }
+  }
 };
 const writeSave = async (data: SaveData) => {
-  try { await window.storage.set(STORAGE_KEY, JSON.stringify(data)); } catch { }
+  try { await window.storage.set(STORAGE_KEY, JSON.stringify(data)); }
+  catch { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch { } }
 };
 
 // ─── World + boss config ───────────────────────────────────────────────────────
